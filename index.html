@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+    <div id="container">
+        <section id="sidebar">
+            <button id="openBtn">New Book</button>
+            <dialog id="form-dialog">
+                <div>
+                    <div>
+                        <button id="closeBtn">Close</button>
+                    </div>
+                    <form id="addBook-form">
+                        <label for="book-title">Book Title:</label>
+                        <input id="book-title" name="booktitle" required>
+                        <label for="author-name">Author Name:</label>
+                        <input id="author-name" name="authorname" required>
+                        <label for="book-pages">Pages</label>
+                        <input type="number" id="book-pages" name="bookpages" required>
+                        <input type="hidden" name="readstatus" value="0">
+                        <fieldset>
+                            <legend>Reading Status:</legend>
+                            <input type="radio" value="0" name="readstatus" id="read-Status1">
+                            <label style="display: inline;" for="read-Status1">Not Reading</label>
+                            <br>
+                            <input type="radio" value="1" name="readstatus" id="read-Status2">
+                            <label style="display: inline;" for="read-Status2">Reading</label>
+                        </fieldset>
+                        <button id="addBook">Add Book</button>
+                </form>
+                </div>
+            </dialog>
+        </section>
+        <section id="display">
+        </section>
+    </div>
+</body>
+</html>
