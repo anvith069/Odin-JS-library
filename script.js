@@ -1,11 +1,16 @@
 const myLibrary = [];
 
-function Book(id,title,author,pages,readStatus) {
-    this.id=id;
-    this.title=title;
-    this.author=author;
-    this.pages=pages;
-    this.readStatus=(readStatus==0)?'Not Reading':'Reading';
+class Book{
+    constructor(id,title,author,pages,readStatus){
+        this.id=id;
+        this.title=title;
+        this.author=author;
+        this.pages=pages;
+        this.readStatus=(readStatus==0)?'Not Reading':'Reading';
+    }
+    changeStatusFxn(){
+    this.readStatus = (this.readStatus == 'Not Reading') ? 'Reading':'Not Reading';
+    };
 }
 
 function addBookToLibrary(title,author,pages,readStatus) {
@@ -64,9 +69,7 @@ formDialog.addEventListener('submit',(e)=>{
     addBookForm.reset();
     formDialog.close();
 });
-Book.prototype.changeStatusFxn = function(){
-    this.readStatus = (this.readStatus == 'Not Reading') ? 'Reading':'Not Reading';
-};
+
 displaySection.addEventListener('click', (e) => {
     const removeBtn = e.target.closest('.removeBook');
     const statusBtn = e.target.closest('.changeStatus');
